@@ -10,14 +10,13 @@ import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.GridLayoutManager
-import androidx.recyclerview.widget.LinearLayoutManager
 import com.example.saturnus_riska.Home.pertemuan_10.TenthActivity
 import com.example.saturnus_riska.Home.pertemuan_11.EleventhActivity
+import com.example.saturnus_riska.Home.pertemuan_14.FourteenthActivity
 import com.example.saturnus_riska.Home.pertemuan_4.FourthActivity
 import com.example.saturnus_riska.Home.pertemuan_5.FifthActivity
 import com.example.saturnus_riska.Home.pertemuan_7.SeventhActivity
 import com.example.saturnus_riska.Home.photo.PhotoAdapter
-import com.example.saturnus_riska.R
 import com.example.saturnus_riska.data.api.CatFactApiClient
 import com.example.saturnus_riska.data.api.PhotoApiClient
 import com.example.saturnus_riska.databinding.FragmentHomeBinding
@@ -30,8 +29,7 @@ class HomeFragment : Fragment() {
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
-    ): View? {
-        // Inflate the layout for this fragment
+    ): View {
         _binding = FragmentHomeBinding.inflate(inflater, container, false)
         return binding.root
     }
@@ -43,11 +41,9 @@ class HomeFragment : Fragment() {
         }
         binding.btnPertemuan4.setOnClickListener {
             val intent = Intent(requireContext(), FourthActivity::class.java)
-
             intent.putExtra("name", "Politeknik Caltex Riau")
             intent.putExtra("from", "Rumbai")
             intent.putExtra("age", 25)
-
             startActivity(intent)
         }
         binding.btnPertemuan5.setOnClickListener {
@@ -66,13 +62,16 @@ class HomeFragment : Fragment() {
             val intent = Intent(requireContext(), EleventhActivity::class.java)
             startActivity(intent)
         }
+        binding.btnPertemuan14.setOnClickListener {
+            val intent = Intent(requireContext(), FourteenthActivity::class.java)
+            startActivity(intent)
+        }
         binding.btnRefresh.setOnClickListener {
             loadCatFact()
         }
 
         loadCatFact()
         loadPhoto()
-
     }
 
     private fun loadCatFact() {
@@ -92,20 +91,10 @@ class HomeFragment : Fragment() {
                 val photos = PhotoApiClient.apiService.getPhotos()
                 val adapter = PhotoAdapter(photos)
                 binding.rvGallery.adapter = adapter
-
-                /** List Tampil Vertical*/
-//                binding.rvGallery.layoutManager = LinearLayoutManager(requireContext())
-
-                /** List Tampil Horizontal */
-                //binding.rvGallery.layoutManager = LinearLayoutManager(requireContext(), LinearLayoutManager.HORIZONTAL, false)
-
-                /** List Tampil Grid */
                 binding.rvGallery.layoutManager = GridLayoutManager(requireContext(), 2)
-
             } catch (e: Exception) {
                 Toast.makeText(requireContext(), "Gagal memuat gambar", Toast.LENGTH_SHORT).show()
             }
         }
     }
-
 }
